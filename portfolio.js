@@ -63,19 +63,30 @@ if (!reducedMotion.matches) {
   requestAnimationFrame(typeBio);
 }
 
-const snoopy = document.querySelector('.snoopy-walk');
+const snoopyLane = document.querySelector('.snoopy-lane');
 const walkingLayout = matchMedia('(min-width: 68rem) and (prefers-reduced-motion: no-preference)');
 let walkFrame;
+let lastScroll = window.scrollY;
+let steps = 0;
 
 function positionSnoopy() {
   walkFrame = undefined;
+  const scroll = Math.max(0, window.scrollY);
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, scrollable)));
-  const distance = Math.max(0, window.innerHeight - 176);
-  const travel = progress * distance;
-  const bob = Math.sin(window.scrollY / 21) * 1.5;
-  snoopy.style.setProperty('--walk-offset', `${travel + bob}px`);
-  snoopy.style.setProperty('--trail-length', `${Math.min(travel, 84)}px`);
+  const progress = Math.min(1, scroll / Math.max(1, scrollable));
+  const travel = progress * Math.max(0, window.innerHeight - 176);
+  const delta = scroll - lastScroll;
+
+  if (delta !== 0) {
+    snoopyLane.dataset.direction = delta > 0 ? 'down' : 'up';
+    steps = (steps + Math.abs(delta)) % 56;
+    const spriteOffset = Math.floor(steps / 14) * (100 / 3);
+    snoopyLane.style.setProperty('--walk-frame', `${spriteOffset}%`);
+  }
+
+  snoopyLane.style.setProperty('--walk-offset', `${travel}px`);
+  snoopyLane.style.setProperty('--trail-length', `${scroll + travel}px`);
+  lastScroll = scroll;
 }
 
 function scheduleSnoopy() {

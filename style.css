@@ -215,15 +215,14 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
   background: repeating-linear-gradient(125deg, var(--ink) 0 3px, var(--paper) 3px 6px);
   transform-origin: left bottom;
 }
-.snoopy-walk {
-  position: absolute;
-  right: .75rem;
-  bottom: .65rem;
+.snoopy-sprite {
   width: 2.85rem;
-  pointer-events: none;
+  aspect-ratio: 1;
+  background: url("assets/snoopy-walk.webp") no-repeat;
+  background-size: 400% 100%;
 }
-.snoopy { width: 100%; height: auto; }
-.snoopy-trail { display: none; }
+.snoopy-still { position: absolute; right: .75rem; bottom: .65rem; pointer-events: none; }
+.snoopy-lane { display: none; }
 .contact .links { margin-top: .7rem; }
 .footer { padding-block: 1rem 1.75rem; border-top: 1px solid var(--line); }
 
@@ -237,21 +236,31 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
 @media (min-width: 68rem) and (prefers-reduced-motion: no-preference) {
   .wrap { width: min(calc(100% - 7.25rem), var(--width)); }
   .personal-note { padding-inline-end: clamp(1rem, 3vw, 1.6rem); }
-  .snoopy-walk {
-    position: fixed;
-    inset: 6rem auto auto max(.35rem, calc((100% - var(--width)) / 2 - 3.45rem));
-    width: 2.8rem;
-    transform: translateY(var(--walk-offset, 0px));
-  }
-  .snoopy-trail {
+  .snoopy-still { display: none; }
+  .snoopy-lane {
+    --snoopy-left: max(.35rem, calc((100% - var(--width)) / 2 - 3.45rem));
+    --snoopy-top: 6rem;
     display: block;
     position: absolute;
-    inset: auto auto calc(100% - .35rem) 50%;
+    inset: 0 0 auto;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .snoopy-walker {
+    position: fixed;
+    inset: var(--snoopy-top) auto auto var(--snoopy-left);
+    transform: translateY(var(--walk-offset, 0px));
+  }
+  .snoopy-walker .snoopy-sprite { background-position-x: var(--walk-frame, 0%); transform: scaleX(-1); }
+  .snoopy-lane[data-direction="up"] .snoopy-sprite { transform: scaleX(1); }
+  .snoopy-trail {
+    position: absolute;
+    top: calc(var(--snoopy-top) + 2rem);
+    left: calc(var(--snoopy-left) + .7rem);
     width: 22px;
     height: var(--trail-length, 0px);
-    transform: translateX(-50%);
     color: #745f3e;
-    opacity: .65;
+    opacity: .55;
     background-image:
       radial-gradient(ellipse 2px 3px at 6px 7px, currentColor 85%, transparent),
       radial-gradient(ellipse 2px 3px at 15px 20px, currentColor 85%, transparent),
@@ -260,7 +269,6 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
       radial-gradient(circle 1px at 14px 16px, currentColor 80%, transparent),
       radial-gradient(circle 1px at 17px 16px, currentColor 80%, transparent);
     background-size: 22px 26px;
-    mask-image: linear-gradient(to bottom, transparent 1%, black 60%);
   }
 }
 
