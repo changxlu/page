@@ -21,6 +21,13 @@ filters.addEventListener('click', event => {
   filterResult.textContent = `Showing ${count} of ${cards.length} experiences.`;
 });
 
+const heartbeat = document.querySelector('.heartbeat');
+heartbeat.hidden = false;
+heartbeat.addEventListener('click', () => {
+  const playing = heartbeat.getAttribute('aria-pressed') === 'true';
+  heartbeat.setAttribute('aria-pressed', String(!playing));
+});
+
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const reveal = new IntersectionObserver(entries => {
