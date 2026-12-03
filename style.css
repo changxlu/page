@@ -225,6 +225,14 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
 .snoopy-still { position: absolute; right: .75rem; bottom: .65rem; pointer-events: none; }
 .snoopy-lane { display: none; }
 .contact .links { margin-top: .7rem; }
+.contact-icon {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+  padding: .5rem;
+  background: var(--paper);
+}
+.contact-icon img { width: 1.3rem; height: auto; }
 .footer { padding-block: 1rem 1.75rem; border-top: 1px solid var(--line); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
