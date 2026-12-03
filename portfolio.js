@@ -66,6 +66,7 @@ if (!reducedMotion.matches) {
 const snoopyLane = document.querySelector('.snoopy-lane');
 const walkingLayout = matchMedia('(min-width: 68rem) and (prefers-reduced-motion: no-preference)');
 let walkFrame;
+let restTimer;
 let lastScroll = window.scrollY;
 let steps = 0;
 
@@ -78,6 +79,11 @@ function positionSnoopy() {
   const delta = scroll - lastScroll;
 
   if (delta !== 0) {
+    snoopyLane.dataset.resting = 'false';
+    clearTimeout(restTimer);
+    restTimer = setTimeout(() => {
+      snoopyLane.dataset.resting = 'true';
+    }, 190);
     snoopyLane.dataset.direction = delta > 0 ? 'down' : 'up';
     steps = (steps + Math.abs(delta)) % 56;
     const spriteOffset = Math.floor(steps / 14) * (100 / 3);

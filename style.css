@@ -220,10 +220,14 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
   aspect-ratio: 1;
   background: url("assets/snoopy-walk.webp") no-repeat;
   background-size: 400% 100%;
-  transform: rotate(-90deg);
+}
+.snoopy-rest, .snoopy-still {
+  width: 2.85rem;
+  height: 1.45rem;
+  background: url("assets/snoopy-rest.webp") center / contain no-repeat;
 }
 .snoopy-still { position: absolute; right: .75rem; bottom: .65rem; pointer-events: none; }
-.snoopy-lane { display: none; }
+.snoopy-lane, .snoopy-rest, .snoopy-doze { display: none; }
 .contact .links { margin-top: .7rem; }
 .contact-icon {
   width: 2.75rem;
@@ -258,10 +262,29 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
   .snoopy-walker {
     position: fixed;
     inset: var(--snoopy-top) auto auto var(--snoopy-left);
+    width: 2.85rem;
+    height: 2.85rem;
     transform: translateY(var(--walk-offset, 0px));
   }
-  .snoopy-walker .snoopy-sprite { background-position-x: var(--walk-frame, 0%); transform: rotate(90deg); }
-  .snoopy-lane[data-direction="up"] .snoopy-sprite { transform: rotate(-90deg); }
+  .snoopy-walker .snoopy-sprite {
+    background-position-x: var(--walk-frame, 0%);
+    transform: rotate(48deg) scaleX(-1);
+  }
+  .snoopy-lane[data-direction="up"] .snoopy-sprite { transform: rotate(-48deg) scaleX(-1); }
+  .snoopy-lane[data-resting="true"] .snoopy-sprite { display: none; }
+  .snoopy-lane[data-resting="true"] .snoopy-rest,
+  .snoopy-lane[data-resting="true"] .snoopy-doze { display: block; }
+  .snoopy-rest { position: absolute; inset: auto 0 .16rem; }
+  .snoopy-doze { position: absolute; inset: 0 auto auto .38rem; }
+  .snoopy-doze span {
+    position: absolute;
+    color: var(--ink);
+    font: 700 .78rem/1 var(--hand);
+    opacity: 0;
+    animation: doze 1.4s ease-out 3;
+  }
+  .snoopy-doze span:nth-child(2) { animation-delay: .27s; }
+  .snoopy-doze span:nth-child(3) { animation-delay: .54s; }
   .snoopy-trail {
     position: absolute;
     top: calc(var(--snoopy-top) + 2rem);
@@ -271,6 +294,12 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
     opacity: .68;
     background: url("assets/snoopy-scribble.webp") center top / 22px 68px repeat-y;
   }
+}
+
+@keyframes doze {
+  0% { opacity: 0; transform: translate(0, .68rem) scale(.7); }
+  24% { opacity: .85; }
+  100% { opacity: 0; transform: translate(.65rem, -.65rem) scale(1.15); }
 }
 
 @media (max-width: 48rem) {

@@ -163,7 +163,7 @@
           <span class="doodle letter-tiles"><span>W</span><span></span><span></span></span>
           <span class="doodle clapper"><span></span></span>
         </div>
-        <span class="snoopy-sprite snoopy-still" aria-hidden="true"></span>
+        <span class="snoopy-still" aria-hidden="true"></span>
       </div>
       <div class="contact">
         <h2 id="contact-title">Say hello</h2>
@@ -182,9 +182,13 @@
     </section>
   </main>
 
-  <div class="snoopy-lane" data-direction="down" aria-hidden="true">
+  <div class="snoopy-lane" data-direction="down" data-resting="true" aria-hidden="true">
     <div class="snoopy-trail"></div>
-    <div class="snoopy-walker"><div class="snoopy-sprite"></div></div>
+    <div class="snoopy-walker">
+      <div class="snoopy-sprite"></div>
+      <div class="snoopy-rest"></div>
+      <div class="snoopy-doze"><span>z</span><span>Z</span><span>z</span></div>
+    </div>
   </div>
 
   <footer class="wrap footer"><a href="#top">Back to top</a></footer>
