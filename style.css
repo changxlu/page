@@ -220,6 +220,7 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
   aspect-ratio: 1;
   background: url("assets/snoopy-walk.webp") no-repeat;
   background-size: 400% 100%;
+  transform: rotate(-90deg);
 }
 .snoopy-still { position: absolute; right: .75rem; bottom: .65rem; pointer-events: none; }
 .snoopy-lane { display: none; }
@@ -251,24 +252,16 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
     inset: var(--snoopy-top) auto auto var(--snoopy-left);
     transform: translateY(var(--walk-offset, 0px));
   }
-  .snoopy-walker .snoopy-sprite { background-position-x: var(--walk-frame, 0%); transform: scaleX(-1); }
-  .snoopy-lane[data-direction="up"] .snoopy-sprite { transform: scaleX(1); }
+  .snoopy-walker .snoopy-sprite { background-position-x: var(--walk-frame, 0%); }
+  .snoopy-lane[data-direction="up"] .snoopy-sprite { transform: rotate(90deg); }
   .snoopy-trail {
     position: absolute;
     top: calc(var(--snoopy-top) + 2rem);
     left: calc(var(--snoopy-left) + .7rem);
     width: 22px;
     height: var(--trail-length, 0px);
-    color: #745f3e;
-    opacity: .55;
-    background-image:
-      radial-gradient(ellipse 2px 3px at 6px 7px, currentColor 85%, transparent),
-      radial-gradient(ellipse 2px 3px at 15px 20px, currentColor 85%, transparent),
-      radial-gradient(circle 1px at 4px 3px, currentColor 80%, transparent),
-      radial-gradient(circle 1px at 7px 3px, currentColor 80%, transparent),
-      radial-gradient(circle 1px at 14px 16px, currentColor 80%, transparent),
-      radial-gradient(circle 1px at 17px 16px, currentColor 80%, transparent);
-    background-size: 22px 26px;
+    opacity: .68;
+    background: url("assets/snoopy-scribble.webp") center top / 22px 68px repeat-y;
   }
 }
 
