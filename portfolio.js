@@ -21,15 +21,42 @@ filters.addEventListener('click', event => {
   filterResult.textContent = `Showing ${count} of ${cards.length} experiences.`;
 });
 
-const heartbeat = document.querySelector('.heartbeat');
-heartbeat.hidden = false;
-heartbeat.addEventListener('click', () => {
-  const playing = heartbeat.getAttribute('aria-pressed') === 'true';
-  heartbeat.setAttribute('aria-pressed', String(!playing));
-});
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const intro = document.querySelector('.intro');
+const introText = intro.querySelector('.intro-text');
+
+if (!reducedMotion.matches) {
+  const typed = document.createElement('span');
+  typed.className = 'intro-typed';
+  typed.setAttribute('aria-hidden', 'true');
+  intro.append(typed);
+  intro.classList.add('is-typing');
+
+  const characters = Array.from(introText.textContent);
+  const interval = 20;
+  let start;
+  let visibleCount = 0;
+
+  function typeBio(now) {
+    start ??= now;
+    const nextCount = Math.floor((now - start) / interval) + 1;
+
+    if (reducedMotion.matches || nextCount >= characters.length) {
+      intro.classList.remove('is-typing');
+      typed.remove();
+      return;
+    }
+    if (nextCount !== visibleCount) {
+      typed.textContent = characters.slice(0, nextCount).join('');
+      visibleCount = nextCount;
+    }
+    requestAnimationFrame(typeBio);
+  }
+
+  requestAnimationFrame(typeBio);
+}
 
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
