@@ -32,7 +32,7 @@ if (!reducedMotion.matches) {
   intro.append(typed);
   intro.classList.add('is-typing');
 
-  const characters = Array.from(introText.textContent);
+  const characters = Array.from(introText.textContent.trim());
   const interval = 20;
   let start;
   let visibleCount = 0;
@@ -55,6 +55,29 @@ if (!reducedMotion.matches) {
 
   requestAnimationFrame(typeBio);
 }
+
+const snoopy = document.querySelector('.snoopy');
+const walkingLayout = matchMedia('(min-width: 82rem) and (prefers-reduced-motion: no-preference)');
+let walkFrame;
+
+function positionSnoopy() {
+  walkFrame = undefined;
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, scrollable)));
+  const distance = Math.max(0, window.innerHeight - 176);
+  const bob = Math.sin(window.scrollY / 21) * 2;
+  snoopy.style.setProperty('--walk-offset', `${progress * distance + bob}px`);
+}
+
+function scheduleSnoopy() {
+  if (walkingLayout.matches && walkFrame === undefined) {
+    walkFrame = requestAnimationFrame(positionSnoopy);
+  }
+}
+
+window.addEventListener('scroll', scheduleSnoopy, { passive: true });
+window.addEventListener('resize', scheduleSnoopy);
+scheduleSnoopy();
 
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
   const reveal = new IntersectionObserver(entries => {
