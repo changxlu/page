@@ -22,42 +22,49 @@ filters.addEventListener('click', event => {
 });
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const intro = document.querySelector('.intro');
-const introText = intro.querySelector('.intro-text');
-
 if (!reducedMotion.matches) {
-  const typed = document.createElement('span');
-  typed.className = 'intro-typed';
-  typed.setAttribute('aria-hidden', 'true');
-  intro.append(typed);
-  intro.classList.add('is-typing');
-
-  const characters = Array.from(introText.textContent.trim());
-  const interval = 20;
+  const lines = [...document.querySelectorAll('.intro-line')].map(line => {
+    const text = line.querySelector('.intro-text').textContent.trim();
+    const typed = document.createElement('span');
+    typed.className = 'intro-typed';
+    typed.setAttribute('aria-hidden', 'true');
+    line.append(typed);
+    line.classList.add('is-typing');
+    return { line, typed, characters: Array.from(text) };
+  });
+  const interval = 8;
+  let activeLine = 0;
   let start;
-  let visibleCount = 0;
+
+  function finishLine({ line, typed }) {
+    line.classList.remove('is-typing');
+    typed.remove();
+  }
 
   function typeBio(now) {
-    start ??= now;
-    const nextCount = Math.floor((now - start) / interval) + 1;
-
-    if (reducedMotion.matches || nextCount >= characters.length) {
-      intro.classList.remove('is-typing');
-      typed.remove();
+    if (reducedMotion.matches) {
+      lines.slice(activeLine).forEach(finishLine);
       return;
     }
-    if (nextCount !== visibleCount) {
-      typed.textContent = characters.slice(0, nextCount).join('');
-      visibleCount = nextCount;
+
+    start ??= now;
+    const { typed, characters } = lines[activeLine];
+    const count = Math.floor((now - start) / interval) + 1;
+    if (count >= characters.length) {
+      finishLine(lines[activeLine]);
+      activeLine++;
+      start = now;
+    } else {
+      typed.textContent = characters.slice(0, count).join('');
     }
-    requestAnimationFrame(typeBio);
+    if (activeLine < lines.length) requestAnimationFrame(typeBio);
   }
 
   requestAnimationFrame(typeBio);
 }
 
-const snoopy = document.querySelector('.snoopy');
-const walkingLayout = matchMedia('(min-width: 82rem) and (prefers-reduced-motion: no-preference)');
+const snoopy = document.querySelector('.snoopy-walk');
+const walkingLayout = matchMedia('(min-width: 68rem) and (prefers-reduced-motion: no-preference)');
 let walkFrame;
 
 function positionSnoopy() {
@@ -65,8 +72,10 @@ function positionSnoopy() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, scrollable)));
   const distance = Math.max(0, window.innerHeight - 176);
-  const bob = Math.sin(window.scrollY / 21) * 2;
-  snoopy.style.setProperty('--walk-offset', `${progress * distance + bob}px`);
+  const travel = progress * distance;
+  const bob = Math.sin(window.scrollY / 21) * 1.5;
+  snoopy.style.setProperty('--walk-offset', `${travel + bob}px`);
+  snoopy.style.setProperty('--trail-length', `${Math.min(travel, 84)}px`);
 }
 
 function scheduleSnoopy() {
@@ -77,6 +86,7 @@ function scheduleSnoopy() {
 
 window.addEventListener('scroll', scheduleSnoopy, { passive: true });
 window.addEventListener('resize', scheduleSnoopy);
+walkingLayout.addEventListener('change', scheduleSnoopy);
 scheduleSnoopy();
 
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
