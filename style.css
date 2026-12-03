@@ -291,8 +291,13 @@ h4 { font-weight: 700; font-size: 1.07rem; line-height: 1.35; }
     left: calc(var(--snoopy-left) + .7rem);
     width: 22px;
     height: var(--trail-length, 0px);
-    opacity: .68;
+    opacity: .4;
     background: url("assets/snoopy-scribble.webp") center top / 22px 68px repeat-y;
+    transition: opacity .65s ease-out;
+  }
+  .snoopy-lane[data-resting="true"] .snoopy-trail {
+    opacity: .12;
+    transition-duration: 3.6s;
   }
 }
 
